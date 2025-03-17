@@ -9,7 +9,7 @@
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
       inputs.home-manager.nixosModules.default
-      ./modules/nixos/cosmic.nix
+      ../../modules/nixos/cosmic.nix
     ];
 
   # Bootloader.
@@ -46,8 +46,6 @@
     LC_TIME = "sv_SE.UTF-8";
   };
 
-  # Enable the X11 windowing system.
-  # services.xserver.enable = true;
 
 
   # Configure keymap in X11
@@ -108,6 +106,7 @@
   # $ nix search wget
   environment.systemPackages = with pkgs; [
   helix
+  nil
   #  vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
   #  wget
   ];
