@@ -1,9 +1,8 @@
-{...}:
-{
+{...}: {
   programs.helix = {
     enable = true;
     defaultEditor = true;
-    settings ={
+    settings = {
       theme = "catppuccin_mocha";
       editor = {
         line-number = "relative";
