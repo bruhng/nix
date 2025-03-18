@@ -5,6 +5,7 @@
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     nixpgs.follows = "nixos-cosmic/nixpkgs";
     nixos-cosmic.url = "github:lilyinstarlight/nixos-cosmic";
+    nixos-hardware.url = "github:NixOS/nixos-hardware/master";
 
     home-manager = {
       url = "github:nix-community/home-manager";
@@ -16,6 +17,7 @@
     self,
     nixpkgs,
     nixos-cosmic,
+    nixos-hardware,
     ...
   } @ inputs: {
     # use "nixos", or your hostname as the name of the configuration
@@ -32,6 +34,7 @@
           };
         }
         nixos-cosmic.nixosModules.default
+        nixos-hardware.nixosModules.framework-13-7040-amd
       ];
     };
   };
