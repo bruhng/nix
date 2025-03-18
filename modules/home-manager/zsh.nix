@@ -8,7 +8,7 @@
         {name = "zsh-users/zsh-autosuggestions";}
         {
           name = "sindresorhus/pure";
-          tags = [as:theme depth:1];
+          tags = [as:theme];
         }
       ];
     };
