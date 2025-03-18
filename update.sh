@@ -7,6 +7,9 @@ pushd ~/nixos/
 alejandra . &>/dev/null \
   || (alejandra . ; echo "formatting failed!" && exit 1)
 
+
+git add .
+
 echo "Rebuilding"
 sudo nixos-rebuild switch --upgrade --flake .
 
@@ -21,6 +24,3 @@ git commit -am "$current"
 git push
 
 popd
-
-notify-send -e "Nixos updated and pushed to git" --icon=software-update-avaiable
-

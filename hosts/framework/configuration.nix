@@ -85,9 +85,11 @@
     description = "Gustav Bruhn";
     extraGroups = ["networkmanager" "wheel"];
     packages = with pkgs; [
-      #  thunderbird
     ];
   };
+
+  # Set default shell
+  # users.defaultUserShell = pkgs.zsh;
 
   home-manager = {
     extraSpecialArgs = {inherit inputs;};
