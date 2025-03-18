@@ -4,7 +4,9 @@
   ...
 }: {
   services.desktopManager.cosmic.enable = true;
-  services.displayManager.cosmic-greeter.enable = true;
+  services.displayManager.cosmic-greeter = {
+    enable = true;
+  };
 
   environment.sessionVariables.COSMIC_DATA_CONTROLL_ENABLED = 1;
   services.geoclue2.enable = true;
