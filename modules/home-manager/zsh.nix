@@ -8,7 +8,7 @@
         {name = "zsh-users/zsh-autosuggestions";}
         {
           name = "sindresorhus/pure";
-          tags = [as:theme];
+          tags = [use:pure.zsh from:github as:theme];
         }
       ];
     };
