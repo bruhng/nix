@@ -88,8 +88,8 @@
     ];
   };
 
-  # Set default shell
-  # users.defaultUserShell = pkgs.zsh;
+  programs.zsh.enable = true;
+  users.defaultUserShell = pkgs.zsh;
 
   home-manager = {
     extraSpecialArgs = {inherit inputs;};

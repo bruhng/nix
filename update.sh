@@ -3,21 +3,23 @@ set -e
 
 
 pushd ~/nixos/
+test=$(git diff --quiet '*.nix'):W
+git add .
 
 alejandra . &>/dev/null \
   || (alejandra . ; echo "formatting failed!" && exit 1)
 
 
-git add .
+
 
 echo "Rebuilding"
 sudo nixos-rebuild switch --upgrade --flake .
 
 current=$(nixos-rebuild list-generations | grep current)
 
-if git diff --quiet '*.nix'; then
+if test; then
   popd
-  notify-send -e "Nixos updated with no config changes" --icon=software-update-avaiable
+  exit 0
 fi
 
 git commit -am "$current"
