@@ -5,6 +5,10 @@
     zplug = {
       enable = true;
       plugins = [
+        {
+          name = "mafredi/zsh-async";
+          tags = [from:github defer:0];
+        }
         {name = "zsh-users/zsh-autosuggestions";}
         {
           name = "sindresorhus/pure";
