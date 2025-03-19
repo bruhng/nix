@@ -10,7 +10,6 @@
     inputs.home-manager.nixosModules.default
     ../../modules/nixos/cosmic.nix
   ];
-
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
@@ -87,6 +86,7 @@
     discord
     alejandra
     inputs.zen-browser.packages.${pkgs.system}.default
+    mission-center
   ];
 
   # List services that you want to enable:
