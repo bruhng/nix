@@ -86,7 +86,7 @@
     discord
     alejandra
     inputs.zen-browser.packages.${pkgs.system}.default
-    mission-center
+    tmux
   ];
 
   # List services that you want to enable:
