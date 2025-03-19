@@ -17,5 +17,9 @@
       ];
     };
     syntaxHighlighting.enable = true;
+    initExtra = ''
+      # Run fastfetch on startup
+      fastfetch
+    '';
   };
 }
