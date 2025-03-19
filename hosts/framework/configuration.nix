@@ -93,9 +93,9 @@
   services.fwupd.enable = true;
 
   # fonts
-  # fonts.packages = with pkgs; [
-  #   nerd-fonts.JetBrainsMono
-  # ];
+  fonts.packages = with pkgs; [
+    nerd-fonts.jetbrains-mono
+  ];
 
   system.stateVersion = "25.05"; # Do not channge
 }
