@@ -87,6 +87,7 @@
     alejandra
     inputs.zen-browser.packages.${pkgs.system}.default
     tmux
+    fastfetch
   ];
 
   # List services that you want to enable:
