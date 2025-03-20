@@ -25,6 +25,8 @@
     useDHCP = true;
   };
 
+  networking.firewall.enable = false;
+
   # Set your time zone.
   time.timeZone = "Europe/Stockholm";
 
