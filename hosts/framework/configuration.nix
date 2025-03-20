@@ -90,6 +90,7 @@
     fastfetch
     nmap
     networkmanagerapplet
+    rpi-imager
   ];
 
   # List services that you want to enable:
