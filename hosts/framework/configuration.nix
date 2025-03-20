@@ -21,10 +21,6 @@
   # Enable networking
   networking.networkmanager.enable = true;
 
-  networking.interfaces.enp195s0f3u1u1 = {
-    useDHCP = true;
-  };
-
   # Set your time zone.
   time.timeZone = "Europe/Stockholm";
 
