@@ -92,6 +92,7 @@
     inputs.zen-browser.packages.${pkgs.system}.default
     tmux
     fastfetch
+    nmap
   ];
 
   # List services that you want to enable:
