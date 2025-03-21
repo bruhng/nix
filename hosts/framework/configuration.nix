@@ -21,19 +21,6 @@
   # Enable networking
   networking.networkmanager.enable = true;
 
-  services.avahi = {
-    enable = true;
-    nssmdns4 = true;
-  };
-  services.dnsmasq = {
-    enable = true;
-    settings = {
-      interface = "enp195s0f3u1u1";
-      dhcp-range = "169.254.100.10,169.254.100.50,12h";
-      dhcp-option = "3,169.254.100.1";
-    };
-  };
-
   # Set your time zone.
   time.timeZone = "Europe/Stockholm";
 
