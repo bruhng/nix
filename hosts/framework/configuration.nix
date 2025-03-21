@@ -20,6 +20,10 @@
 
   # Enable networking
   networking.networkmanager.enable = true;
+  services.avahi = {
+    enable = true;
+    nssmdns4 = true;
+  };
 
   # Set your time zone.
   time.timeZone = "Europe/Stockholm";
