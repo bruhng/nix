@@ -21,6 +21,13 @@
   # Enable networking
   networking.networkmanager.enable = true;
   services.avahi.enable = true;
+  networking.firewall = {
+    enable = true;
+    allowedTCPPorts = [8080];
+    allowedUDPPorts = [
+      8080
+    ];
+  };
 
   # Set your time zone.
   time.timeZone = "Europe/Stockholm";
