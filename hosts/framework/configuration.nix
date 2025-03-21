@@ -21,21 +21,6 @@
   # Enable networking
   networking.networkmanager.enable = true;
 
-  # Tell NetworkManager to ignore the Ethernet interface
-  networking.networkmanager.unmanaged = ["enp195s0f3u1u1"];
-
-  # Use systemd-networkd for the Ethernet interface
-  networking.useNetworkd = true;
-  networking.interfaces.enp195s0f3u1u1 = {
-    useDHCP = false;
-    ipv4.addresses = [
-      {
-        address = "192.168.1.100"; # Choose an IP in the same subnet as the Raspberry Pi
-        prefixLength = 24;
-      }
-    ];
-  };
-
   # Set your time zone.
   time.timeZone = "Europe/Stockholm";
 
