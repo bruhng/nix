@@ -20,6 +20,8 @@
 
   # Enable networking
   networking.networkmanager.enable = true;
+
+  # Exjobb for pies
   services.avahi.enable = true;
   networking.firewall = {
     enable = true;
@@ -98,10 +100,12 @@
     fastfetch
     nmap
     networkmanagerapplet
+    spotify
   ];
 
   # List services that you want to enable:
   services.fwupd.enable = true;
+  security.polkit.enable = true;
 
   # fonts
   fonts.packages = with pkgs; [
