@@ -19,20 +19,20 @@ in {
       enable = true;
       settings = {
         default_session = {
-          command = "${tuigreet} --time --rememeber --remember-session --sessions ${config.greeter.session}";
+          command = "${tuigreet} --time --remember --remember-session --sessions ${config.greeter.session}/bin/niri-session";
           user = "greeter";
         };
       };
     };
-  };
-  # systemd.services.greetd.serviceConfig = {
-  #   Type = "idle";
-  #   StandardInput = "tty";
-  #   StandardOutput = "tty";
-  #   StandardError = "journal";
+    systemd.services.greetd.serviceConfig = {
+      Type = "idle";
+      StandardInput = "tty";
+      StandardOutput = "tty";
+      StandardError = "journal";
 
-  #   TTYReset = true;
-  #   TTYVHangup = true;
-  #   TTYVDisallocate = true;
-  # };
+      TTYReset = true;
+      TTYVHangup = true;
+      TTYVDisallocate = true;
+    };
+  };
 }

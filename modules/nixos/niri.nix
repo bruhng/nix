@@ -2,6 +2,9 @@
   imports = [
     ./greeter.nix
   ];
-  greeter.session = "${pkgs.niri}/bin/niri-session";
   programs.niri.enable = true;
+  greeter.session = "${pkgs.niri}";
+  environment.systemPackages = with pkgs; [
+    alacritty
+  ];
 }
