@@ -104,6 +104,8 @@
     spotify
   ];
 
+  programs.steam.enable = true;
+
   # List services that you want to enable:
   services.fwupd.enable = true;
   security.polkit.enable = true;
