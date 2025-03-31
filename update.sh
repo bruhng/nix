@@ -18,7 +18,7 @@ current=$(nixos-rebuild list-generations | grep current)
 git restore --staged .
 
 
-if git diff --quiet '*.nix'; then
+if git diff --quiet ; then
   popd
   exit 0
 fi
