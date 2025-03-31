@@ -7,7 +7,8 @@ git add .
 alejandra . &>/dev/null \
   || (alejandra . ; echo "formatting failed!" && exit 1)
 
-
+echo "Updating flake"
+nix flake update
 
 
 echo "Rebuilding"
