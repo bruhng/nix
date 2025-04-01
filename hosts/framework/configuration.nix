@@ -102,6 +102,9 @@
     nmap
     networkmanagerapplet
     spotify
+
+    ## remove after xjob
+    postman
   ];
 
   programs.steam.enable = true;
