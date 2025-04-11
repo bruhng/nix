@@ -10,19 +10,19 @@ alejandra . &>/dev/null \
 echo "Updating flake"
 nix flake update
 
-
-echo "Rebuilding"
-sudo nixos-rebuild switch --upgrade --flake .
-
-current=$(nixos-rebuild list-generations | grep current)
+echo "Checking for changes"
 git restore --staged .
-
-
 if git diff --quiet ; then
+  echo "No changes, exiting."
   popd
   exit 0
 fi
+
 git add .
+echo "New changes, Rebuilding..."
+sudo nixos-rebuild switch --upgrade --flake .
+
+current=$(nixos-rebuild list-generations | grep current)
 
 git commit -am "$current"
 git push
