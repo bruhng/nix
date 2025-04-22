@@ -9,5 +9,11 @@
         lsp.display-messages = true;
       };
     };
+    languages.language = [
+      {
+        name = "python";
+        language-servers = ["basedpyright"];
+      }
+    ];
   };
 }
