@@ -28,8 +28,6 @@
     };
   };
 
-  hardware.enableAllFirmware = true;
-
   networking.hostName = "desktop"; # Define your hostname.
 
   nix.settings.experimental-features = ["nix-command" "flakes"];
