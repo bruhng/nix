@@ -17,7 +17,7 @@
       ];
     };
     syntaxHighlighting.enable = true;
-    initExtra = ''
+    initContent = ''
       # Run fastfetch on startup
       fastfetch
     '';
