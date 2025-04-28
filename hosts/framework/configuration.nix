@@ -106,6 +106,7 @@
 
     ## remove after xjob
     postman
+    wireshark
   ];
 
   programs.wireshark.enable = true;
