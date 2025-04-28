@@ -105,6 +105,7 @@
 
     ## remove after xjob
     postman
+    wireshark
   ];
 
   programs.steam.enable = true;
