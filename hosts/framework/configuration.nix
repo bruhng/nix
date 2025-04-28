@@ -73,6 +73,9 @@
   };
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
+
+  users.groups.wireshark = {};
+
   users.users.bruhng = {
     isNormalUser = true;
     description = "Gustav Bruhn";
