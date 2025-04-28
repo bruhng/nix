@@ -76,7 +76,7 @@
   users.users.bruhng = {
     isNormalUser = true;
     description = "Gustav Bruhn";
-    extraGroups = ["networkmanager" "wheel"];
+    extraGroups = ["networkmanager" "wheel" "wireshark"];
   };
 
   programs.zsh.enable = true;
