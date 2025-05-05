@@ -14,7 +14,6 @@
   systemd.services.monitord.wantedBy = ["multi-user.target"];
 
   environment.systemPackages = with pkgs; [
-    cosmic-reader
     observatory
   ];
 }

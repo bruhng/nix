@@ -103,6 +103,7 @@
     nmap
     networkmanagerapplet
     spotify
+    evince
 
     ## remove after xjob
     postman
