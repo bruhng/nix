@@ -3,8 +3,6 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    nixpgs.follows = "nixos-cosmic/nixpkgs";
-    nixos-cosmic.url = "github:lilyinstarlight/nixos-cosmic";
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
     zen-browser.url = "github:youwen5/zen-browser-flake";
     zen-browser.inputs.nixpkgs.follows = "nixpkgs";
@@ -18,7 +16,6 @@
   outputs = {
     self,
     nixpkgs,
-    nixos-cosmic,
     nixos-hardware,
     ...
   } @ inputs: {
@@ -29,13 +26,6 @@
       modules = [
         ./hosts/framework/configuration.nix
         inputs.home-manager.nixosModules.default
-        {
-          nix.settings = {
-            substituters = ["https://cosmic.cachix.org/"];
-            trusted-public-keys = ["cosmic.cachix.org-1:Dya9IyXD4xdBehWjrkPv6rtxpmMdRel02smYzA85dPE="];
-          };
-        }
-        nixos-cosmic.nixosModules.default
         nixos-hardware.nixosModules.framework-13-7040-amd
       ];
     };
@@ -44,13 +34,6 @@
       modules = [
         ./hosts/desktop/configuration.nix
         inputs.home-manager.nixosModules.default
-        {
-          nix.settings = {
-            substituters = ["https://cosmic.cachix.org/"];
-            trusted-public-keys = ["cosmic.cachix.org-1:Dya9IyXD4xdBehWjrkPv6rtxpmMdRel02smYzA85dPE="];
-          };
-        }
-        nixos-cosmic.nixosModules.default
       ];
     };
   };
