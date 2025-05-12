@@ -104,6 +104,7 @@
     networkmanagerapplet
     spotify
     evince
+    loupe
 
     ## remove after xjob
     postman
