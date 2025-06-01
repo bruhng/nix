@@ -104,6 +104,8 @@
     fastfetch
     nmap
     spotify
+    evince
+    loupe
   ];
 
   programs.steam.enable = true;
