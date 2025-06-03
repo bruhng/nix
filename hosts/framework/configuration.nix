@@ -105,6 +105,7 @@
     spotify
     evince
     loupe
+    virglrenderer
 
     ## remove after xjob
     postman
