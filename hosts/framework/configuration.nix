@@ -8,9 +8,38 @@
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
     inputs.home-manager.nixosModules.default
-    ../../modules/nixos/cosmic.nix
+    # ../../modules/nixos/cosmic.nix
     # ../../modules/nixos/niri.nix
   ];
+
+  specialisation = {
+    cosmic = {
+      inheritParentConfig = true;
+      configuration = {
+        imports = [
+          ../../modules/nixos/cosmic.nix
+        ];
+        environment.etc."active-specialisation".text = "cosmic";
+      };
+    };
+    wm = {
+      inheritParentConfig = true;
+      configuration = {
+        services.displayManager.ly = {
+          x11Support = false;
+          enable = true;
+        };
+        environment.etc."active-specialisation".text = "wm";
+        programs.niri.enable = true;
+        environment.systemPackages = with pkgs; [
+          alacritty
+          ghostty
+          fuzzel
+        ];
+      };
+    };
+  };
+
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
@@ -21,16 +50,6 @@
 
   # Enable networking
   networking.networkmanager.enable = true;
-
-  # Exjobb for pies
-  services.avahi.enable = true;
-  networking.firewall = {
-    enable = true;
-    allowedTCPPorts = [8080];
-    allowedUDPPorts = [
-      8080
-    ];
-  };
 
   # Set your time zone.
   time.timeZone = "Europe/Stockholm";
@@ -100,18 +119,10 @@
     inputs.zen-browser.packages.${pkgs.system}.default
     tmux
     fastfetch
-    nmap
-    networkmanagerapplet
     spotify
     evince
     loupe
-
-    ## remove after xjob
-    postman
-    wireshark
   ];
-
-  programs.wireshark.enable = true;
 
   programs.steam.enable = true;
 
@@ -123,15 +134,6 @@
   fonts.packages = with pkgs; [
     nerd-fonts.jetbrains-mono
   ];
-
-  #vm
-  programs.virt-manager.enable = true;
-
-  users.groups.libvirtd.members = ["bruhng"];
-
-  virtualisation.libvirtd.enable = true;
-
-  virtualisation.spiceUSBRedirection.enable = true;
 
   system.stateVersion = "25.05"; # Do not channge
 }
