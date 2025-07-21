@@ -9,7 +9,6 @@
     ./hardware-configuration.nix
     inputs.home-manager.nixosModules.default
     ../../modules/nixos/cosmic.nix
-    # ../../modules/nixos/niri.nix
   ];
   # Bootloader.
   boot.loader = {

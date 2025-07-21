@@ -8,8 +8,7 @@
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
     inputs.home-manager.nixosModules.default
-    # ../../modules/nixos/cosmic.nix
-    # ../../modules/nixos/niri.nix
+    ../../modules/options.nix
   ];
 
   specialisation = {
@@ -29,10 +28,11 @@
           x11Support = false;
           enable = true;
         };
+        niri.enable = true;
+
         environment.etc."active-specialisation".text = "wm";
         programs.niri.enable = true;
         environment.systemPackages = with pkgs; [
-          alacritty
           ghostty
           fuzzel
         ];
