@@ -28,14 +28,16 @@
           x11Support = false;
           enable = true;
         };
-        niri.enable = true;
 
+        myOptions.niri.enable = true;
         environment.etc."active-specialisation".text = "wm";
         programs.niri.enable = true;
         environment.systemPackages = with pkgs; [
           ghostty
           fuzzel
         ];
+        services.gnome.gnome-keyring.enable = true;
+        security.pam.services.swaylock = {};
       };
     };
   };
@@ -103,10 +105,11 @@
   users.defaultUserShell = pkgs.zsh;
 
   home-manager = {
-    extraSpecialArgs = {inherit inputs;};
-    users = {
-      "bruhng" = import ./home.nix;
+    extraSpecialArgs = {
+      inherit inputs pkgs;
+      myOptions = config.myOptions;
     };
+    users."bruhng" = import ./home.nix;
   };
 
   # Allow unfree packages

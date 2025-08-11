@@ -1,13 +1,18 @@
 {
-  config,
+  myOptions,
+  pkgs,
   lib,
   ...
-}: {
-  imprts = [
-    ../options.nix
+}:
+lib.mkIf myOptions.niri.enable
+{
+  xdg.configFile."niri/config.kdl".source = ./dots/config.kdl;
+  programs.swaylock.enable = true;
+  programs.waybar.enable = true;
+  services.mako.enable = true;
+  services.swayidle.enable = true;
+  services.polkit-gnome.enable = true;
+  home.packages = with pkgs; [
+    swww
   ];
-  config = lib.mkIf config.niri.enable {
-    xdg.configFile."niri/config.kdl".source = ./dots/config.kdl;
-    progras.swaylock.enable = true;
-  };
 }
