@@ -8,6 +8,7 @@
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
     ../../modules/nixos/common.nix
+    ../../modules/options.nix
   ];
   # Bootloader.
   boot.loader = {
@@ -26,13 +27,16 @@
     };
   };
 
+  myOptions.niri.enable = true;
+
   networking.hostName = "desktop"; # Define your hostname.
 
   home-manager = {
-    extraSpecialArgs = {inherit inputs;};
-    users = {
-      "bruhng" = import ./home.nix;
+    extraSpecialArgs = {
+      inherit inputs pkgs;
+      myOptions = config.myOptions;
     };
+    users."bruhng" = import ./home.nix;
   };
 
   system.stateVersion = "25.05"; # Do not channge

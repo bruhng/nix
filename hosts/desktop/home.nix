@@ -1,11 +1,12 @@
 {
-  config,
+  myOptions,
   pkgs,
   ...
 }: {
   imports = [
     ../../modules/home-manager/helix.nix
     ../../modules/home-manager/zsh.nix
+    ../../modules/home-manager/niri.nix
   ];
   home.username = "bruhng";
   home.homeDirectory = "/home/bruhng";

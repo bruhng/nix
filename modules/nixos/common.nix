@@ -1,4 +1,3 @@
-
 {
   config,
   pkgs,
@@ -7,9 +6,9 @@
 }: {
   imports = [
     inputs.home-manager.nixosModules.default
-    ../../modules/nixos/cosmic.nix
+    # ../../modules/nixos/cosmic.nix
+    ./niri.nix
   ];
-
 
   nix.settings.experimental-features = ["nix-command" "flakes"];
 
@@ -21,7 +20,7 @@
 
   # Select internationalisation properties.
   i18n.defaultLocale = "en_US.UTF-8";
-
+ 
   i18n.extraLocaleSettings = {
     LC_ADDRESS = "sv_SE.UTF-8";
     LC_IDENTIFICATION = "sv_SE.UTF-8";
@@ -66,7 +65,6 @@
   programs.zsh.enable = true;
   users.defaultUserShell = pkgs.zsh;
 
-
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
@@ -83,7 +81,6 @@
     loupe
   ];
 
-
   programs.steam.enable = true;
 
   # List services that you want to enable:
@@ -94,5 +91,4 @@
   fonts.packages = with pkgs; [
     nerd-fonts.jetbrains-mono
   ];
-
 }
