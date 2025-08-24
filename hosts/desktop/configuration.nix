@@ -27,7 +27,7 @@
     };
   };
 
-  myOptions.niri.enable = true;
+  myOptions.niri.enable = false;
 
   networking.hostName = "desktop"; # Define your hostname.
 

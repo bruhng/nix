@@ -1,11 +1,11 @@
 {
-  myOptions,
+  config,
   pkgs,
   lib,
   ...
 }:
-  lib.mkIf myOptions.niri.enable
-  {
+lib.mkIf config.myOptions.niri.enable
+{
   services.displayManager.ly = {
     x11Support = false;
     enable = true;
@@ -17,5 +17,4 @@
   ];
   services.gnome.gnome-keyring.enable = true;
   security.pam.services.swaylock = {};
-    
-  }
+}
