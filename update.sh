@@ -23,6 +23,7 @@ echo "New changes, Rebuilding..."
 sudo nixos-rebuild switch --upgrade --flake .
 
 current=$(nixos-rebuild list-generations | grep current)
+echo "Pushing new changes"
 
 git commit -am "$current"
 git push
