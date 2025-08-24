@@ -20,7 +20,7 @@ fi
 
 git add .
 echo "New changes, Rebuilding..."
-sudo nixos-rebuild switch --upgrade --flake . --specialisation $(cat /etc/active-specialisation)
+sudo nixos-rebuild switch --upgrade --flake .
 
 current=$(nixos-rebuild list-generations | grep current)
 
